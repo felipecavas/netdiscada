@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linha do Tempo - História da Internet no Brasil</title>
+<style>
+  /* Variáveis de cor atualizadas */
+  :root {
+    --primary-color: #005F6B;
+    --accent-color: #E6FF2A;
+    --bg-color: transparent; 
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #555555;
+    --line-color: #005F6B; 
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 20px 10px;
+    box-sizing: border-box;
+  }
+
+  /* Estrutura principal da Linha do Tempo */
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* A linha vertical central */
+  .timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: var(--line-color);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    border-radius: 2px;
+    opacity: 0.3; /* Linha um pouco mais suave */
+  }
+
+  /* Contêiner de cada marco */
+  .container {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+  }
+
+  /* Posicionamento alternado */
+  .left { left: 0; }
+  .right { left: 50%; }
+
+  /* Os pontos na linha do tempo */
+  .container::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: var(--accent-color);
+    border: 4px solid var(--primary-color);
+    top: 28px;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--bg-color);
+  }
+
+  .left::after { right: -12px; }
+  .right::after { left: -12px; }
+
+  /* O Cartão de Conteúdo */
+  .content {
+    padding: 24px;
+    background-color: var(--card-bg);
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eaeaea;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .content:hover {
+    transform: translateY(-3px);
+    border-left: 4px solid var(--primary-color);
+  }
+
+  /* Estilização dos textos */
+  .year {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: -0.5px;
+  }
+
+  h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+
+  /* Player de Áudio */
+  audio {
+    width: 100%;
+    margin-top: 16px;
+    height: 40px;
+    border-radius: 4px;
+    outline: none;
+  }
+
+  /* Responsividade: Dispositivos Móveis */
+  @media screen and (max-width: 768px) {
+    .timeline::after {
+      left: 20px;
+    }
+    .container {
+      width: 100%;
+      padding-left: 50px;
+      padding-right: 10px;
+    }
+    .right {
+      left: 0%;
+    }
+    .left::after, .right::after {
+      left: 8px;
+    }
+    .content {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="timeline">
+  
+  <div class="container left">
+    <div class="content">
+      <span class="year">1988</span>
+      <h3>Internet chega ao Brasil</h3>
+      <p>A Fundação de Amparo à Pesquisa do Estado de São Paulo (Fapesp) se conecta a Bitnet para poder trocar e-mails com universidades do mundo todo.</p>
+    </div>
+  </div>
+
+  <div class="container right">
+    <div class="content">
+      <span class="year">1995</span>
+      <h3>Abertura Comercial</h3>
+      <p>A criação do Comitê Gestor da Internet e a aquisição do .br permite a internet comercial no Brasil. Começa a era da Internet Discada.</p>
+      <!-- Player de áudio -->
+      <audio controls preload="none" crossorigin="anonymous">
+        <source src="https://raw.githubusercontent.com/felipecavas/netdiscada/main/internet-discada.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+      </audio>
+    </div>
+  </div>
+
+  <div class="container left">
+    <div class="content">
+      <span class="year">2004</span>
+      <h3>Redes sociais</h3>
+      <p>Lançamento do Orkut, rede social que se tornou fenômeno no Brasil. Vivo implanta a primeira rede de conexão móvel 3G no Brasil.</p>
+    </div>
+  </div>
+
+  <div class="container right">
+    <div class="content">
+      <span class="year">2007</span>
+      <h3>Era da banda larga</h3>
+      <p>Com as primeiras conexões iniciadas em 2000, o uso de banda larga enfim ultrapassa a internet discada. Começa a implantação do sistema de televisão digital no Brasil.</p>
+    </div>
+  </div>
+
+  <div class="container left">
+    <div class="content">
+      <span class="year">2014</span>
+      <h3>Marco Civil da Internet</h3>
+      <p>IBGE aponta que, pela primeira vez, a internet está presente em mais da metade das casas brasileiras. Entra em vigor o Marco Civil da Internet.</p>
+    </div>
+  </div>
+
+  <div class="container right">
+    <div class="content">
+      <span class="year">2019</span>
+      <h3>gov.br e os serviços digitais</h3>
+      <p>Seguindo a Estratégia de Governança Digital, os serviços do Governo são concentrados em um portal único: o gov.br.</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
